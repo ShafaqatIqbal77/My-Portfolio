@@ -1,6 +1,6 @@
 # 🌟 Personal Portfolio Website
 
-A modern, highly interactive, and fully responsive personal portfolio website built with React, Vite, and Tailwind CSS. This portfolio showcases my projects, skills, experience, and GitHub statistics using stunning animations and a sleek dark/light mode UI.
+A modern, highly interactive, and fully responsive personal portfolio website built with React, Vite, and Tailwind CSS. This portfolio showcases my projects, skills, and experience using stunning animations and a sleek dark/light mode UI.
 
 ## 🚀 Live Demo
 
@@ -12,7 +12,6 @@ A modern, highly interactive, and fully responsive personal portfolio website bu
 - **Fully Responsive:** Optimized for all devices (Mobile, Tablet, Desktop) ensuring a seamless experience.
 - **Interactive Elements:** Typing effects, particle backgrounds, hover interactions, and custom cursors.
 - **Dynamic Content:** Showcases projects with modals, timeline-based experience/education, and animated skill bars.
-- **GitHub Integration:** Displays real-time GitHub statistics, streaks, and contribution graphs.
 - **Theme Support:** Clean Dark and Light mode support.
 - **Performance Optimized:** Built with Vite for lightning-fast Hot Module Replacement (HMR) and optimized production builds.
 

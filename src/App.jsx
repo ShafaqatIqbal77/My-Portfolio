@@ -16,7 +16,6 @@ import Skills from './components/sections/Skills';
 import Projects from './components/sections/Projects';
 import Experience from './components/sections/Experience';
 import Testimonials from './components/sections/Testimonials';
-import GitHubStats from './components/sections/GitHubStats';
 import Contact from './components/sections/Contact';
 
 function App() {
@@ -36,7 +35,6 @@ function App() {
           <Projects />
           <Experience />
           <Testimonials />
-          <GitHubStats />
           <Contact />
         </main>
 
