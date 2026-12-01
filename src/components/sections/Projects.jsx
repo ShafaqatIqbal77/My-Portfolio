@@ -27,7 +27,7 @@ const Projects = () => {
   const [filter, setFilter] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
 
-  const categories = ['All', 'DevOps', 'Full Stack', 'Frontend', 'React', 'Node.js'];
+  const categories = ['All', 'DevOps'];
 
   const filteredProjects =
     filter === 'All'
@@ -40,7 +40,7 @@ const Projects = () => {
         <SectionHeading
           subtitle="My Work"
           title="Featured Projects"
-          description="A showcase of my cloud/DevOps deployments and full-stack web applications."
+          description="A showcase of my AWS cloud, Linux, and DevOps deployments."
           center
         />
 
