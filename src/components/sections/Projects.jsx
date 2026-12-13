@@ -14,6 +14,7 @@ import {
   Rocket,
   MapPin,
   HardDrive,
+  Container,
 } from 'lucide-react';
 import { projects } from '../../data/projects';
 import { personal } from '../../data/personal';
@@ -114,7 +115,9 @@ const Projects = () => {
                         </div>
                         <div className="flex items-center justify-center gap-3 my-auto">
                           <div className="p-3 rounded-2xl bg-[var(--bg-primary)]/90 border border-[var(--border)] text-primary shadow-sm">
-                            {project.visual === 'storage' ? (
+                            {project.visual === 'docker' ? (
+                              <Container size={24} />
+                            ) : project.visual === 'storage' ? (
                               <HardDrive size={24} />
                             ) : isDevOps ? (
                               <Server size={24} />
@@ -254,7 +257,9 @@ const Projects = () => {
                   <div className="w-full min-h-[220px] rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)] p-8 flex flex-col items-center justify-center text-center gap-4">
                     <div className="flex items-center gap-4">
                       <div className="p-4 rounded-2xl bg-primary/10 text-primary">
-                        {selectedProject.visual === 'storage' ? (
+                        {selectedProject.visual === 'docker' ? (
+                          <Container size={32} />
+                        ) : selectedProject.visual === 'storage' ? (
                           <HardDrive size={32} />
                         ) : (
                           <Server size={32} />

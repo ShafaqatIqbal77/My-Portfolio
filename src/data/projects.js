@@ -231,4 +231,19 @@ export const projects = [
       "Practiced secure cloud storage management.",
     ],
   },
+  {
+    id: 5,
+    title: "Dockerized Web Application",
+    category: "DevOps",
+    visual: "docker",
+    description:
+      "Containerized a web application with Docker, created custom images from Dockerfiles, and managed containers, port mapping, and Docker networking.",
+    tech: ["Docker", "Dockerfile", "Nginx", "Node.js", "Linux"],
+    github: "[PLACEHOLDER: REPO LINK]",
+    highlights: [
+      "Containerized a web application using Docker.",
+      "Created custom Docker images using Dockerfiles.",
+      "Managed containers, port mapping, and Docker networking.",
+    ],
+  },
 ];
