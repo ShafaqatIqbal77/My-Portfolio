@@ -13,6 +13,7 @@ import {
   CheckCircle2,
   Rocket,
   MapPin,
+  HardDrive,
 } from 'lucide-react';
 import { projects } from '../../data/projects';
 import { personal } from '../../data/personal';
@@ -113,7 +114,13 @@ const Projects = () => {
                         </div>
                         <div className="flex items-center justify-center gap-3 my-auto">
                           <div className="p-3 rounded-2xl bg-[var(--bg-primary)]/90 border border-[var(--border)] text-primary shadow-sm">
-                            {isDevOps ? <Server size={24} /> : <Layout size={24} />}
+                            {project.visual === 'storage' ? (
+                              <HardDrive size={24} />
+                            ) : isDevOps ? (
+                              <Server size={24} />
+                            ) : (
+                              <Layout size={24} />
+                            )}
                           </div>
                           <span className="text-xs font-code text-[var(--text-muted)]">
                             →
@@ -247,7 +254,11 @@ const Projects = () => {
                   <div className="w-full min-h-[220px] rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)] p-8 flex flex-col items-center justify-center text-center gap-4">
                     <div className="flex items-center gap-4">
                       <div className="p-4 rounded-2xl bg-primary/10 text-primary">
-                        <Server size={32} />
+                        {selectedProject.visual === 'storage' ? (
+                          <HardDrive size={32} />
+                        ) : (
+                          <Server size={32} />
+                        )}
                       </div>
                       <div className="p-4 rounded-2xl bg-accent/10 text-accent">
                         <Shield size={32} />

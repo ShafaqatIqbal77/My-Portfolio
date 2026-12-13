@@ -21,7 +21,7 @@ export const personal = {
   resume: "/resume.pdf",
   profileImage: "/profile.jpg",
   experience: "1",
-  projects: "3",
+  projects: "4",
   clients: "5",
   githubStars: "0",
 };

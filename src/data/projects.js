@@ -212,4 +212,23 @@ export const projects = [
       "Automated EBS snapshots",
     ],
   },
+  {
+    id: 4,
+    title: "AWS S3 Bucket Management & Cloud Storage",
+    category: "DevOps",
+    visual: "storage",
+    status: "Cloud Storage",
+    description:
+      "Configured Amazon S3 buckets for cloud storage, file management, secure object access, and data backup.",
+    tech: ["Amazon Web Services (AWS)", "Amazon S3", "AWS IAM", "Cloud Storage"],
+    github: "[PLACEHOLDER: REPO LINK]",
+    highlights: [
+      "Created and configured S3 buckets.",
+      "Uploaded and managed files (objects).",
+      "Explored bucket permissions and access control.",
+      "Learned S3 versioning.",
+      "Explored lifecycle management.",
+      "Practiced secure cloud storage management.",
+    ],
+  },
 ];
