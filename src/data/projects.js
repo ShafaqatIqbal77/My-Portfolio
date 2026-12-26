@@ -1,5 +1,15 @@
 export const projects = [
   {
+    id: 6,
+    title: "CI/CD Pipeline for Portfolio on Kubernetes",
+    category: "DevOps",
+    visual: "docker",
+    description:
+      "Containerized a React (Vite) portfolio with a multi-stage Docker build and deployed it on a two-node kubeadm cluster on AWS EC2. A GitHub Actions workflow builds the image, pushes it to Docker Hub and rolls out the update on every push to main.",
+    tech: ["Docker", "Kubernetes", "GitHub Actions", "AWS EC2", "Nginx", "Linux"],
+    github: "https://github.com/ShafaqatIqbal77/My-Portfolio",
+  },
+  {
     id: 1,
     featured: true,
     title: "Laravel Jobs Portal on AWS EC2",
