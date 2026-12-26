@@ -17,31 +17,38 @@ const CodeSnippetBlock = ({ code, language = 'bash' }) => {
   };
 
   return (
-    <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] overflow-hidden">
-      <div className="flex items-center justify-between px-3 py-1.5 border-b border-[var(--border)] bg-[var(--bg-secondary)]">
-        <span className="text-[11px] font-code uppercase tracking-wider text-[var(--text-muted)]">
-          {language}
-        </span>
+    <div className="mt-3 rounded-xl border border-white/10 bg-[#040812] overflow-hidden shadow-inner">
+      <div className="flex items-center justify-between px-3.5 py-2 border-b border-white/[0.08] bg-white/[0.025]">
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="w-2 h-2 rounded-full bg-rose-400/70" />
+            <span className="w-2 h-2 rounded-full bg-amber-400/70" />
+            <span className="w-2 h-2 rounded-full bg-emerald-400/70" />
+          </div>
+          <span className="text-[10px] font-code uppercase tracking-widest text-cyan-300/90">
+            {language}
+          </span>
+        </div>
         <button
           type="button"
           onClick={handleCopy}
           aria-label={`Copy ${language} snippet`}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:text-primary hover:bg-primary/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-300 hover:text-cyan-200 hover:bg-cyan-500/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
         >
           {copied ? (
             <>
-              <Check size={14} className="text-emerald-500" />
-              <span className="text-emerald-500">Copied</span>
+              <Check size={13} className="text-emerald-400" />
+              <span className="text-emerald-400">Copied</span>
             </>
           ) : (
             <>
-              <Copy size={14} />
+              <Copy size={13} />
               <span>Copy</span>
             </>
           )}
         </button>
       </div>
-      <pre className="p-3 sm:p-4 overflow-x-auto text-xs sm:text-[13px] leading-relaxed font-code text-[var(--text-primary)]">
+      <pre className="p-3.5 sm:p-4 overflow-x-auto text-xs sm:text-[13px] leading-relaxed font-code text-emerald-200/95">
         <code>{code}</code>
       </pre>
     </div>

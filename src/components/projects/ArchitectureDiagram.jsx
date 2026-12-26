@@ -1,33 +1,40 @@
+import { useId } from 'react';
+
 const ArchitectureDiagram = () => {
+  const reactId = useId().replace(/:/g, '');
+  const arrowCyan = `${reactId}-arrow-cyan`;
+  const arrowBlue = `${reactId}-arrow-blue`;
+  const arrowEmerald = `${reactId}-arrow-emerald`;
+
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)] p-4 sm:p-6 overflow-x-auto">
+    <div className="relative rounded-2xl border border-white/10 bg-[#050a14] p-4 sm:p-6 overflow-x-auto">
+      {/* Subtle blueprint grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.18]"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(56,189,248,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.16) 1px, transparent 1px)',
+          backgroundSize: '28px 28px',
+        }}
+      />
+
       <svg
         viewBox="0 0 920 300"
-        className="w-full min-w-[640px] h-auto select-none"
+        className="relative z-10 w-full min-w-[660px] h-auto select-none"
         role="img"
-        aria-labelledby="ec2-arch-title ec2-arch-desc"
+        aria-labelledby={`${reactId}-title ${reactId}-desc`}
       >
-        <title id="ec2-arch-title">
+        <title id={`${reactId}-title`}>
           Laravel Jobs Portal Deployment Architecture on AWS EC2
         </title>
-        <desc id="ec2-arch-desc">
+        <desc id={`${reactId}-desc`}>
           Traffic flows from Browser through the Internet into an AWS EC2 Security Group allowing ports 22, 80, and 443. Inside EC2 on Ubuntu 26.04 LTS, Nginx routes PHP requests via php8.2-fpm.sock to PHP-FPM 8.2 and Laravel 9, which connects to MySQL 8.4 using a dedicated database user.
         </desc>
 
         <defs>
           <marker
-            id="arch-arrow"
-            viewBox="0 0 10 10"
-            refX="8"
-            refY="5"
-            markerWidth="6"
-            markerHeight="6"
-            orient="auto-start-reverse"
-          >
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#6366f1" />
-          </marker>
-          <marker
-            id="arch-arrow-accent"
+            id={arrowCyan}
             viewBox="0 0 10 10"
             refX="8"
             refY="5"
@@ -36,6 +43,28 @@ const ArchitectureDiagram = () => {
             orient="auto-start-reverse"
           >
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4" />
+          </marker>
+          <marker
+            id={arrowBlue}
+            viewBox="0 0 10 10"
+            refX="8"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6" />
+          </marker>
+          <marker
+            id={arrowEmerald}
+            viewBox="0 0 10 10"
+            refX="8"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
           </marker>
         </defs>
 
@@ -47,17 +76,18 @@ const ArchitectureDiagram = () => {
             width="112"
             height="76"
             rx="14"
-            fill="var(--bg-card)"
-            stroke="var(--border)"
-            strokeWidth="1.5"
+            fill="#0b1322"
+            stroke="rgba(148,163,184,0.35)"
+            strokeWidth="1.4"
           />
           <text
             x="72"
             y="141"
             textAnchor="middle"
-            fill="var(--text-primary)"
+            fill="#f8fafc"
             fontSize="13"
             fontWeight="700"
+            fontFamily="Space Grotesk, sans-serif"
           >
             Browser
           </text>
@@ -65,8 +95,9 @@ const ArchitectureDiagram = () => {
             x="72"
             y="161"
             textAnchor="middle"
-            fill="var(--text-muted)"
-            fontSize="10.5"
+            fill="#94a3b8"
+            fontSize="10"
+            fontFamily="Fira Code, monospace"
           >
             HTTP / HTTPS
           </text>
@@ -78,9 +109,9 @@ const ArchitectureDiagram = () => {
           y1="146"
           x2="168"
           y2="146"
-          stroke="#6366f1"
+          stroke="#3b82f6"
           strokeWidth="2"
-          markerEnd="url(#arch-arrow)"
+          markerEnd={`url(#${arrowBlue})`}
         />
 
         {/* Internet */}
@@ -91,17 +122,18 @@ const ArchitectureDiagram = () => {
             width="106"
             height="76"
             rx="14"
-            fill="var(--bg-card)"
-            stroke="var(--border)"
-            strokeWidth="1.5"
+            fill="#0b1322"
+            stroke="rgba(59,130,246,0.45)"
+            strokeWidth="1.4"
           />
           <text
             x="227"
             y="141"
             textAnchor="middle"
-            fill="var(--text-primary)"
+            fill="#f8fafc"
             fontSize="13"
             fontWeight="700"
+            fontFamily="Space Grotesk, sans-serif"
           >
             Internet
           </text>
@@ -109,8 +141,9 @@ const ArchitectureDiagram = () => {
             x="227"
             y="161"
             textAnchor="middle"
-            fill="var(--text-muted)"
-            fontSize="10.5"
+            fill="#93c5fd"
+            fontSize="10"
+            fontFamily="Fira Code, monospace"
           >
             Public Traffic
           </text>
@@ -122,17 +155,18 @@ const ArchitectureDiagram = () => {
           y1="146"
           x2="326"
           y2="146"
-          stroke="#6366f1"
+          stroke="#06b6d4"
           strokeWidth="2"
-          markerEnd="url(#arch-arrow)"
+          markerEnd={`url(#${arrowCyan})`}
         />
         <text
           x="303"
           y="134"
           textAnchor="middle"
-          fill="#6366f1"
+          fill="#67e8f9"
           fontSize="10"
-          fontWeight="700"
+          fontWeight="600"
+          fontFamily="Fira Code, monospace"
         >
           :80
         </text>
@@ -144,25 +178,29 @@ const ArchitectureDiagram = () => {
           width="572"
           height="260"
           rx="20"
-          fill="none"
-          stroke="#6366f1"
-          strokeWidth="1.75"
+          fill="rgba(6,182,212,0.03)"
+          stroke="#06b6d4"
+          strokeOpacity="0.6"
+          strokeWidth="1.6"
           strokeDasharray="6 5"
         />
         <rect
           x="348"
-          y="10"
-          width="244"
+          y="9"
+          width="274"
           height="22"
           rx="8"
-          fill="var(--bg-primary)"
+          fill="#050a14"
+          stroke="rgba(6,182,212,0.35)"
+          strokeWidth="1"
         />
         <text
-          x="356"
-          y="25"
-          fill="#6366f1"
-          fontSize="11"
-          fontWeight="700"
+          x="360"
+          y="24"
+          fill="#67e8f9"
+          fontSize="10.5"
+          fontWeight="600"
+          fontFamily="Fira Code, monospace"
         >
           Security Group (Inbound: 22, 80, 443)
         </text>
@@ -174,25 +212,27 @@ const ArchitectureDiagram = () => {
           width="528"
           height="214"
           rx="16"
-          fill="var(--bg-secondary)"
-          stroke="var(--border)"
-          strokeWidth="1.5"
+          fill="#08111f"
+          stroke="rgba(255,255,255,0.12)"
+          strokeWidth="1.4"
         />
         <text
           x="372"
-          y="71"
-          fill="var(--text-primary)"
+          y="72"
+          fill="#f1f5f9"
           fontSize="12.5"
           fontWeight="700"
+          fontFamily="Space Grotesk, sans-serif"
         >
-          AWS EC2 (ap-southeast-2 • Ubuntu 26.04 LTS)
+          AWS EC2 · ap-southeast-2 · Ubuntu 26.04 LTS
         </text>
         <text
           x="864"
-          y="71"
+          y="72"
           textAnchor="end"
-          fill="var(--text-muted)"
-          fontSize="10.5"
+          fill="#6ee7b7"
+          fontSize="10"
+          fontFamily="Fira Code, monospace"
         >
           /var/www (www-data)
         </text>
@@ -205,17 +245,19 @@ const ArchitectureDiagram = () => {
             width="104"
             height="86"
             rx="12"
-            fill="var(--bg-card)"
+            fill="#0d192b"
             stroke="#06b6d4"
+            strokeOpacity="0.7"
             strokeWidth="1.5"
           />
           <text
             x="426"
             y="135"
             textAnchor="middle"
-            fill="var(--text-primary)"
+            fill="#f8fafc"
             fontSize="13"
             fontWeight="700"
+            fontFamily="Space Grotesk, sans-serif"
           >
             Nginx
           </text>
@@ -223,18 +265,20 @@ const ArchitectureDiagram = () => {
             x="426"
             y="154"
             textAnchor="middle"
-            fill="var(--text-muted)"
-            fontSize="10"
+            fill="#94a3b8"
+            fontSize="9.5"
+            fontFamily="Fira Code, monospace"
           >
-            Port 80 • /public
+            :80 · /public
           </text>
           <text
             x="426"
-            y="170"
+            y="171"
             textAnchor="middle"
-            fill="#06b6d4"
+            fill="#67e8f9"
             fontSize="9.5"
             fontWeight="600"
+            fontFamily="Fira Code, monospace"
           >
             try_files
           </text>
@@ -248,14 +292,15 @@ const ArchitectureDiagram = () => {
           y2="145"
           stroke="#06b6d4"
           strokeWidth="2"
-          markerEnd="url(#arch-arrow-accent)"
+          markerEnd={`url(#${arrowCyan})`}
         />
         <text
           x="496"
           y="133"
           textAnchor="middle"
-          fill="var(--text-muted)"
+          fill="#94a3b8"
           fontSize="9"
+          fontFamily="Fira Code, monospace"
         >
           .sock
         </text>
@@ -268,17 +313,19 @@ const ArchitectureDiagram = () => {
             width="106"
             height="86"
             rx="12"
-            fill="var(--bg-card)"
-            stroke="#8b5cf6"
+            fill="#0d192b"
+            stroke="#3b82f6"
+            strokeOpacity="0.75"
             strokeWidth="1.5"
           />
           <text
             x="573"
             y="135"
             textAnchor="middle"
-            fill="var(--text-primary)"
+            fill="#f8fafc"
             fontSize="13"
             fontWeight="700"
+            fontFamily="Space Grotesk, sans-serif"
           >
             PHP-FPM
           </text>
@@ -286,18 +333,20 @@ const ArchitectureDiagram = () => {
             x="573"
             y="154"
             textAnchor="middle"
-            fill="var(--text-muted)"
-            fontSize="10"
+            fill="#94a3b8"
+            fontSize="9.5"
+            fontFamily="Fira Code, monospace"
           >
             PHP 8.2
           </text>
           <text
             x="573"
-            y="170"
+            y="171"
             textAnchor="middle"
-            fill="#8b5cf6"
+            fill="#93c5fd"
             fontSize="9.5"
             fontWeight="600"
+            fontFamily="Fira Code, monospace"
           >
             Sury repo
           </text>
@@ -309,9 +358,9 @@ const ArchitectureDiagram = () => {
           y1="145"
           x2="656"
           y2="145"
-          stroke="#6366f1"
+          stroke="#3b82f6"
           strokeWidth="2"
-          markerEnd="url(#arch-arrow)"
+          markerEnd={`url(#${arrowBlue})`}
         />
 
         {/* Laravel */}
@@ -322,17 +371,19 @@ const ArchitectureDiagram = () => {
             width="92"
             height="86"
             rx="12"
-            fill="var(--bg-card)"
-            stroke="#6366f1"
+            fill="#0d192b"
+            stroke="#10b981"
+            strokeOpacity="0.75"
             strokeWidth="1.5"
           />
           <text
             x="708"
             y="135"
             textAnchor="middle"
-            fill="var(--text-primary)"
+            fill="#f8fafc"
             fontSize="13"
             fontWeight="700"
+            fontFamily="Space Grotesk, sans-serif"
           >
             Laravel 9
           </text>
@@ -340,18 +391,20 @@ const ArchitectureDiagram = () => {
             x="708"
             y="154"
             textAnchor="middle"
-            fill="var(--text-muted)"
-            fontSize="10"
+            fill="#94a3b8"
+            fontSize="9.5"
+            fontFamily="Fira Code, monospace"
           >
             Jobs Portal
           </text>
           <text
             x="708"
-            y="170"
+            y="171"
             textAnchor="middle"
-            fill="#6366f1"
+            fill="#6ee7b7"
             fontSize="9.5"
             fontWeight="600"
+            fontFamily="Fira Code, monospace"
           >
             .env + 775
           </text>
@@ -363,9 +416,9 @@ const ArchitectureDiagram = () => {
           y1="145"
           x2="780"
           y2="145"
-          stroke="#6366f1"
+          stroke="#10b981"
           strokeWidth="2"
-          markerEnd="url(#arch-arrow)"
+          markerEnd={`url(#${arrowEmerald})`}
         />
 
         {/* MySQL */}
@@ -376,17 +429,19 @@ const ArchitectureDiagram = () => {
             width="82"
             height="86"
             rx="12"
-            fill="var(--bg-card)"
+            fill="#0d192b"
             stroke="#06b6d4"
+            strokeOpacity="0.7"
             strokeWidth="1.5"
           />
           <text
             x="827"
             y="135"
             textAnchor="middle"
-            fill="var(--text-primary)"
+            fill="#f8fafc"
             fontSize="13"
             fontWeight="700"
+            fontFamily="Space Grotesk, sans-serif"
           >
             MySQL
           </text>
@@ -394,31 +449,44 @@ const ArchitectureDiagram = () => {
             x="827"
             y="154"
             textAnchor="middle"
-            fill="var(--text-muted)"
-            fontSize="10"
+            fill="#94a3b8"
+            fontSize="9.5"
+            fontFamily="Fira Code, monospace"
           >
             v8.4
           </text>
           <text
             x="827"
-            y="170"
+            y="171"
             textAnchor="middle"
-            fill="#06b6d4"
+            fill="#67e8f9"
             fontSize="9.5"
             fontWeight="600"
+            fontFamily="Fira Code, monospace"
           >
             Least-priv
           </text>
         </g>
 
         {/* Bottom Legend inside EC2 */}
-        <text
+        <rect
           x="374"
-          y="236"
-          fill="var(--text-muted)"
-          fontSize="10.5"
+          y="214"
+          width="494"
+          height="28"
+          rx="8"
+          fill="#060c18"
+          stroke="rgba(255,255,255,0.06)"
+        />
+        <circle cx="389" cy="228" r="3" fill="#10b981" />
+        <text
+          x="400"
+          y="231.5"
+          fill="#94a3b8"
+          fontSize="9.5"
+          fontFamily="Fira Code, monospace"
         >
-          Deployed manually over SSH using git clone • Dedicated MySQL user (no root in .env) • Default Nginx site removed
+          Deployed manually over SSH · git clone · no root DB user · default Nginx site removed
         </text>
       </svg>
     </div>

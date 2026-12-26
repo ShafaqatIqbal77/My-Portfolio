@@ -36,24 +36,34 @@ const Modal = ({ isOpen, onClose, children, maxWidthClass = 'sm:max-w-5xl' }) =>
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#02050b]/85 backdrop-blur-md"
           />
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.96, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className={`relative w-full h-full sm:h-auto ${maxWidthClass} sm:max-h-[90vh] bg-[var(--bg-card)] sm:rounded-3xl overflow-y-auto overflow-x-hidden glass border-0 sm:border border-[var(--border)] shadow-2xl flex flex-col`}
+            exit={{ opacity: 0, scale: 0.97, y: 14 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className={`relative w-full h-full sm:h-auto ${maxWidthClass} sm:max-h-[90vh] bg-[#070c17]/95 backdrop-blur-2xl sm:rounded-[26px] overflow-hidden border-0 sm:border border-white/10 shadow-[0_32px_100px_-20px_rgba(0,0,0,0.95),0_0_60px_-25px_rgba(6,182,212,0.3)] flex flex-col`}
           >
+            {/* Subtle top accent sheen */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent z-50"
+            />
+            {/* Always pinned close button inside modal frame */}
             <button
               type="button"
               onClick={onClose}
-              className="sticky sm:absolute top-4 right-4 sm:top-6 sm:right-6 self-end m-3 sm:m-0 p-2 rounded-full bg-black/50 hover:bg-black/70 text-white z-[60] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 p-2.5 rounded-full bg-[#0c1426]/90 hover:bg-cyan-500/20 border border-white/15 hover:border-cyan-400/40 text-slate-200 hover:text-cyan-200 z-[60] backdrop-blur-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               aria-label="Close modal"
             >
-              <X size={20} className="sm:w-6 sm:h-6" />
+              <X size={18} className="sm:w-5 sm:h-5" />
             </button>
-            {children}
+            <div className="flex-1 overflow-y-auto overflow-x-hidden">
+              {children}
+            </div>
           </motion.div>
         </div>
       )}
