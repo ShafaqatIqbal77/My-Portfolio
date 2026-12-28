@@ -38,7 +38,7 @@ export const education = [
     degree: "Matric (SSC)",
     institution: "Govt Higher Secondary School Shakardara",
     location: "Shakardara, Pakistan",
-    duration: "2019 - 2020",
+    duration: "2018 - 2020",
     description: "Completed secondary school education.",
     tags: ["Science", "Mathematics"]
   }
