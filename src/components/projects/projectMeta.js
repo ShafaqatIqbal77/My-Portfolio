@@ -102,6 +102,13 @@ export const getProjectVisualMeta = (project) => {
         label: 'deploy-k8s.yml',
         badgeText: 'CI/CD · K8s',
       };
+    case 7:
+      return {
+        type: 'kubernetes-monitoring',
+        accent: 'cyan',
+        label: 'gitops-monitoring.yml',
+        badgeText: 'GitOps · Observability',
+      };
     case 2:
       return {
         type: 'alb',
@@ -205,12 +212,22 @@ export const getGridSpanClass = (index, total, hasFeaturedFirst) => {
  */
 export const getProjectConcepts = (project) => {
   const concepts = [];
-  const haystack = buildSearchText(project);
+  const conceptProject = project.tech
+    ? {
+        ...project,
+        tech: project.tech.filter((technology) => !/\(explored\)$/i.test(technology)),
+      }
+    : project;
+  const haystack = buildSearchText(conceptProject);
 
   const map = [
     { pattern: /multi-stage|dockerfile|custom image/, label: 'Container Image Build' },
     { pattern: /kubeadm|kubernetes/, label: 'Kubernetes Orchestration' },
     { pattern: /github actions|pipeline|rollout/, label: 'Automated CI/CD Rollout' },
+    { pattern: /argo cd|gitops/, label: 'GitOps Synchronization' },
+    { pattern: /persistent volume claim|\bpvc\b/, label: 'Persistent Workload Storage' },
+    { pattern: /prometheus|grafana|promql/, label: 'Metrics Monitoring & Observability' },
+    { pattern: /\bhelm\b/, label: 'Helm-Based Stack Deployment' },
     { pattern: /load balancer|target group/, label: 'Traffic Balancing & Health Checks' },
     { pattern: /security group/, label: 'Network Isolation (Security Groups)' },
     { pattern: /imdsv2/, label: 'EC2 Metadata Hardening (IMDSv2)' },

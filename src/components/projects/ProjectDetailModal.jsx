@@ -3,6 +3,7 @@ import {
   ExternalLink,
   MapPin,
   CheckCircle2,
+  Image,
   Rocket,
   Cpu,
   Layers,
@@ -26,6 +27,7 @@ const ProjectDetailModal = ({ project }) => {
   const domainTags = getProjectDomainTags(project);
   const concepts = getProjectConcepts(project);
   const isRealGithub = !isPlaceholderUrl(project.github);
+  const showPendingGithub = !project.hideUnprovidedLinks;
   const showLiveDemo = hasLiveDemo(project);
 
   return (
@@ -90,6 +92,28 @@ const ProjectDetailModal = ({ project }) => {
         </div>
       </section>
 
+      {project.workflow?.length > 0 && (
+        <section aria-labelledby="detail-workflow-heading" className="space-y-4">
+          <h3 id="detail-workflow-heading" className="font-heading text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <Layers size={17} className="text-cyan-400" />
+            Architecture &amp; Workflow
+          </h3>
+          <ol className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {project.workflow.map((stage, index) => (
+              <li key={stage.title} className="flex items-start gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-cyan-400/25 bg-cyan-500/10 font-code text-xs font-bold text-cyan-300">
+                  {index + 1}
+                </span>
+                <div>
+                  <h4 className="text-sm font-semibold text-white">{stage.title}</h4>
+                  <p className="mt-1 text-xs sm:text-sm leading-relaxed text-slate-400">{stage.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       {/* Two-Column Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Implementation Highlights */}
@@ -134,6 +158,67 @@ const ProjectDetailModal = ({ project }) => {
           </section>
         )}
       </div>
+
+      {project.explored?.length > 0 && (
+        <section aria-labelledby="detail-explored-heading" className="rounded-2xl border border-amber-400/20 bg-amber-500/[0.04] p-5 sm:p-6 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 id="detail-explored-heading" className="font-heading text-base sm:text-lg font-bold text-white">
+              Explored
+            </h3>
+            <span className="rounded-full border border-amber-400/25 bg-amber-500/10 px-2.5 py-1 text-[10px] font-code uppercase tracking-wider text-amber-300">
+              Not presented as implemented
+            </span>
+          </div>
+          <ul className="space-y-2 text-sm text-slate-300">
+            {project.explored.map((item) => (
+              <li key={item} className="flex items-start gap-2.5 leading-relaxed">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {project.learnings?.length > 0 && (
+        <section aria-labelledby="detail-learnings-heading" className="rounded-2xl border border-emerald-400/20 bg-emerald-500/[0.04] p-5 sm:p-6 space-y-3">
+          <h3 id="detail-learnings-heading" className="font-heading text-base sm:text-lg font-bold text-white">
+            Key Learnings
+          </h3>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-300">
+            {project.learnings.map((item) => (
+              <li key={item} className="rounded-xl border border-white/[0.08] bg-[#070d18]/70 p-3 leading-relaxed">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {Array.isArray(project.screenshots) && (
+        <section aria-labelledby="detail-screenshots-heading" className="space-y-3">
+          <h3 id="detail-screenshots-heading" className="font-heading text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <Image size={17} className="text-cyan-400" />
+            Project Screenshots
+          </h3>
+          {project.screenshots.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {project.screenshots.map((screenshot) => (
+                <figure key={screenshot.src} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
+                  <img src={screenshot.src} alt={screenshot.alt || screenshot.caption} className="w-full object-cover" />
+                  {screenshot.caption && <figcaption className="p-3 text-xs text-slate-400">{screenshot.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          ) : (
+            <div className="flex min-h-32 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 bg-white/[0.02] px-4 py-6 text-center">
+              <Image size={22} className="text-slate-500" aria-hidden="true" />
+              <p className="text-sm font-medium text-slate-300">No project screenshots provided yet</p>
+              <p className="max-w-md text-xs leading-relaxed text-slate-500">This gallery is ready for deployment, Argo CD, and monitoring screenshots when available.</p>
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Planned Next */}
       {project.plannedNext && project.plannedNext.length > 0 && (
@@ -180,6 +265,7 @@ const ProjectDetailModal = ({ project }) => {
       </section>
 
       {/* Footer Actions */}
+      {(isRealGithub || showPendingGithub || showLiveDemo) && (
       <footer className="flex flex-wrap items-center gap-3 pt-6 border-t border-white/10">
         {isRealGithub ? (
           <a
@@ -191,7 +277,7 @@ const ProjectDetailModal = ({ project }) => {
             <Github size={16} />
             View Source on GitHub
           </a>
-        ) : (
+        ) : showPendingGithub ? (
           <button
             type="button"
             onClick={(e) => handleProjectLinkClick(project.github, e)}
@@ -200,7 +286,7 @@ const ProjectDetailModal = ({ project }) => {
             <Github size={16} />
             Repository Link Coming Soon
           </button>
-        )}
+        ) : null}
 
         {showLiveDemo && (
           <a
@@ -214,6 +300,7 @@ const ProjectDetailModal = ({ project }) => {
           </a>
         )}
       </footer>
+      )}
     </div>
   );
 };

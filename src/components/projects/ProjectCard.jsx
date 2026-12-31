@@ -42,6 +42,7 @@ const ProjectCard = ({
   const domainTags = getProjectDomainTags(project);
   const achievements = getProjectAchievements(project);
   const isRealGithub = !isPlaceholderUrl(project.github);
+  const showPendingGithub = !project.hideUnprovidedLinks;
   const showLiveDemo = hasLiveDemo(project);
 
   // Subtle 3D tilt (GPU-accelerated, zero React re-renders)
@@ -322,7 +323,7 @@ const ProjectCard = ({
                       <Github size={14} />
                       <span>GitHub</span>
                     </a>
-                  ) : (
+                  ) : showPendingGithub ? (
                     <button
                       type="button"
                       onClick={(e) => {
@@ -336,7 +337,7 @@ const ProjectCard = ({
                       <Github size={14} />
                       <span>Repo Soon</span>
                     </button>
-                  )}
+                  ) : null}
 
                   {showLiveDemo && (
                     <a

@@ -25,14 +25,20 @@ export const skills = {
       { name: "Application Load Balancer", proficiency: "Working knowledge" },
       { name: "Git", proficiency: "Working knowledge" },
       { name: "Composer", proficiency: "Working knowledge" },
-      { name: "Log-based troubleshooting", proficiency: "Working knowledge" }
+      { name: "Log-based troubleshooting", proficiency: "Working knowledge" },
+      { name: "Docker", proficiency: "Hands-on project" },
+      { name: "Kubernetes Deployments & Services", proficiency: "Hands-on project" },
+      { name: "MongoDB Persistent Volume Claims", proficiency: "Hands-on project" },
+      { name: "Argo CD GitOps", proficiency: "Hands-on project" },
+      { name: "Helm", proficiency: "Hands-on project" },
+      { name: "Prometheus & Grafana", proficiency: "Hands-on project" },
+      { name: "PromQL", proficiency: "Hands-on project" },
+      { name: "GitHub Actions", proficiency: "Explored" },
+      { name: "Grafana alerting", proficiency: "Explored" }
     ],
     learning: [
-      { name: "Docker", proficiency: "Learning" },
-      { name: "GitHub Actions", proficiency: "Learning" },
       { name: "Terraform", proficiency: "Learning" },
       { name: "Certbot/HTTPS", proficiency: "Learning" },
-      { name: "Kubernetes basics", proficiency: "Learning" }
     ]
   },
   tools: [

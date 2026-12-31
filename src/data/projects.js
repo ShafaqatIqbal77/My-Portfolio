@@ -1,5 +1,62 @@
 export const projects = [
   {
+    id: 7,
+    title: "End-to-End MERN Stack Deployment & Monitoring on Kubernetes",
+    category: "DevOps",
+    visual: "kubernetes-monitoring",
+    status: "Hands-on Deployment & Monitoring",
+    description:
+      "Containerized a MERN application and deployed it to Kubernetes on AWS EC2 with GitOps-based synchronization and Prometheus/Grafana monitoring for cluster resource usage.",
+    tech: [
+      "AWS EC2",
+      "Ubuntu Linux",
+      "Docker",
+      "Kubernetes",
+      "Git & GitHub",
+      "Argo CD",
+      "Helm",
+      "Prometheus",
+      "Grafana",
+      "PromQL",
+      "GitHub Actions (Explored)",
+    ],
+    highlights: [
+      "Containerized MERN application components with Docker and deployed them on Kubernetes using Deployments and Services.",
+      "Configured replica management and Persistent Volume Claims (PVCs) for MongoDB storage.",
+      "Version-controlled Kubernetes manifests in GitHub and used Argo CD for GitOps synchronization; resolved merge conflicts and OutOfSync states.",
+      "Installed the monitoring stack with Helm, configured Prometheus and Grafana for Kubernetes CPU and memory utilization, and analyzed pod metrics with PromQL.",
+    ],
+    explored: [
+      "Explored GitHub Actions workflows for CI/CD automation.",
+      "Explored Grafana alerting for high incoming network traffic.",
+    ],
+    workflow: [
+      {
+        title: "Cloud & cluster",
+        detail: "Prepared an AWS EC2 Ubuntu Linux environment and Kubernetes cluster.",
+      },
+      {
+        title: "Containerized application",
+        detail: "Packaged MERN components with Docker; deployed workloads with Kubernetes Deployments, Services, replicas, and MongoDB PVC storage.",
+      },
+      {
+        title: "GitOps delivery",
+        detail: "Managed manifests in GitHub and connected Argo CD to synchronize cluster state from the repository.",
+      },
+      {
+        title: "Monitoring",
+        detail: "Installed Prometheus and Grafana with Helm, then queried pod-level CPU and memory metrics with PromQL.",
+      },
+    ],
+    learnings: [
+      "Kubernetes storage: connected MongoDB workloads to persistent storage through Persistent Volume Claims.",
+      "GitOps troubleshooting: resolved manifest merge conflicts and investigated Argo CD OutOfSync states.",
+      "Observability: used PromQL to inspect pod-level resource metrics in a Prometheus and Grafana monitoring setup.",
+    ],
+    screenshots: [],
+    hideUnprovidedLinks: true,
+  },
+  {
     id: 6,
     title: "CI/CD Pipeline for Portfolio on Kubernetes",
     category: "DevOps",

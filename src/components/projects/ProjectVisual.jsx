@@ -113,6 +113,54 @@ const CicdK8sScene = ({ idPrefix }) => (
   </div>
 );
 
+const KubernetesMonitoringScene = ({ idPrefix }) => (
+  <div className="relative w-full h-full flex items-center justify-center px-2 sm:px-4 py-3">
+    <svg
+      viewBox="0 0 560 190"
+      className="w-full h-full max-h-[190px] overflow-visible"
+      role="img"
+      aria-label="GitHub manifests flow through Argo CD to a Kubernetes MERN deployment with Prometheus and Grafana monitoring"
+    >
+      <defs>
+        <marker id={`${idPrefix}-gitops-flow-arrow`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+        </marker>
+      </defs>
+      <g fill="none" stroke="#22d3ee" strokeWidth="1.5" markerEnd={`url(#${idPrefix}-gitops-flow-arrow)`}>
+        <path d="M 96 81 H 120" />
+        <path d="M 208 81 H 230" />
+        <path d="M 414 81 H 436" />
+      </g>
+      <g fontFamily="Fira Code, monospace" textAnchor="middle">
+        <rect x="10" y="52" width="86" height="58" rx="10" fill="#0b1322" stroke="#64748b" />
+        <text x="53" y="77" fill="#f1f5f9" fontSize="10" fontWeight="700">GitHub</text>
+        <text x="53" y="94" fill="#94a3b8" fontSize="8">Manifests</text>
+
+        <rect x="120" y="52" width="88" height="58" rx="10" fill="#0b1322" stroke="#22d3ee" strokeOpacity=".7" />
+        <text x="164" y="77" fill="#f1f5f9" fontSize="10" fontWeight="700">Argo CD</text>
+        <text x="164" y="94" fill="#67e8f9" fontSize="8">GitOps sync</text>
+
+        <rect x="230" y="24" width="184" height="130" rx="13" fill="#07111f" stroke="#10b981" strokeDasharray="5 4" />
+        <text x="322" y="42" fill="#6ee7b7" fontSize="8.5" fontWeight="700">AWS EC2 · Ubuntu · Kubernetes</text>
+        <rect x="244" y="54" width="156" height="38" rx="8" fill="#0d192b" stroke="#3b82f6" strokeOpacity=".65" />
+        <text x="322" y="71" fill="#f1f5f9" fontSize="9" fontWeight="700">MERN Deployments + Services</text>
+        <text x="322" y="84" fill="#94a3b8" fontSize="7.5">Replica management</text>
+        <rect x="244" y="103" width="156" height="36" rx="8" fill="#0d192b" stroke="#10b981" strokeOpacity=".65" />
+        <text x="322" y="119" fill="#f1f5f9" fontSize="8.5" fontWeight="700">MongoDB · PVC</text>
+        <text x="322" y="132" fill="#6ee7b7" fontSize="7.5">Persistent storage</text>
+
+        <rect x="436" y="42" width="112" height="78" rx="10" fill="#0b1322" stroke="#a78bfa" strokeOpacity=".7" />
+        <text x="492" y="65" fill="#c4b5fd" fontSize="9" fontWeight="700">Prometheus</text>
+        <text x="492" y="82" fill="#e2e8f0" fontSize="8">PromQL metrics</text>
+        <text x="492" y="101" fill="#93c5fd" fontSize="9" fontWeight="700">Grafana</text>
+      </g>
+      <text x="280" y="176" textAnchor="middle" fill="#64748b" fontSize="8" fontFamily="Fira Code, monospace">
+        Helm monitoring stack · CPU / memory visibility
+      </text>
+    </svg>
+  </div>
+);
+
 const Ec2LempScene = ({ idPrefix }) => (
   <div className="relative w-full h-full flex flex-col justify-center px-3 sm:px-5 py-3">
     <svg
@@ -373,6 +421,8 @@ const ProjectVisual = ({ project, className = '', showHeader = true }) => {
     switch (meta.type) {
       case 'cicd-k8s':
         return <CicdK8sScene idPrefix={reactId} />;
+      case 'kubernetes-monitoring':
+        return <KubernetesMonitoringScene idPrefix={reactId} />;
       case 'ec2-lemp':
         return <Ec2LempScene idPrefix={reactId} />;
       case 'alb':
